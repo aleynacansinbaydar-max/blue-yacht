@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#071d2d">
+  <meta name="description" content="Blue Horizon Yacht Simulator">
+  <title>Blue Horizon | Yacht Simulator</title>
+</head>
+
+<body>
+  <main id="game">
+
+    <canvas id="renderCanvas"></canvas>
+
+    <!-- ÜST PANEL -->
+    <header id="top-hud">
+
+      <div class="brand">
+        <div class="brand-mark">BH</div>
+        <div>
+          <strong>BLUE HORIZON</strong>
+          <small>YACHT SIMULATOR</small>
+        </div>
+      </div>
+
+      <div class="hud-stats">
+
+        <div class="stat">
+          <small>HIZ</small>
+          <strong><span id="speed">0.0</span> kn</strong>
+        </div>
+
+        <div class="stat">
+          <small>VİTES</small>
+          <strong id="gear">N</strong>
+        </div>
+
+        <div class="stat">
+          <small>DERİNLİK</small>
+          <strong><span id="depth">--</span> m</strong>
+        </div>
+
+        <div class="stat">
+          <small>RÜZGÂR</small>
+          <strong id="wind">-- kn</strong>
+        </div>
+
+      </div>
+
+      <div class="top-actions">
+        <button id="timeBtn">☀️</button>
+        <button id="mapBtn">HARİTA</button>
+        <button id="cameraBtn">KAMERA</button>
+        <button id="anchorBtn">⚓ DEMİR</button>
+      </div>
+
+    </header>
+
+    <!-- SOL GÖSTERGELER -->
+    <aside id="left-info">
+
+      <div class="info-card">
+        <small>BÖLGE</small>
+        <strong id="zone">Göcek</strong>
+      </div>
+
+      <div class="info-card">
+        <small>PUSULA</small>
+        <strong id="compass">000°</strong>
+      </div>
+
+      <div class="info-card">
+        <small>KOORDİNAT</small>
+        <strong id="coordinates">36.752 / 28.941</strong>
+      </div>
+
+    </aside>
+
+    <!-- MİNİ HARİTA -->
+    <section id="minimap-panel">
+
+      <div class="panel-heading">
+        <span>SEYRÜSEFER</span>
+        <button id="expandMapBtn">↗</button>
+      </div>
+
+      <canvas id="minimap"></canvas>
+
+      <div id="map-distance">
+        Hedef seçilmedi
+      </div>
+
+    </section>
+
+    <!-- BİLDİRİM -->
+    <div id="alertBox" class="hidden"></div>
+
+    <!-- GÖREV PANELİ -->
+    <section id="missionPanel" class="floating-panel hidden">
+
+      <div class="panel-heading">
+        <strong>GÖREV</strong>
+        <span id="missionStatus">Bekleniyor</span>
+      </div>
+
+      <p id="missionText">
+        Görev bilgileri burada görüntülenecek.
+      </p>
+
+    </section>
+
+    <!-- DEMİR PANELİ -->
+    <section id="anchorPanel" class="floating-panel hidden">
+
+      <div class="panel-heading">
+        <strong>⚓ DEMİR KONTROLÜ</strong>
+        <button id="closeAnchor">✕</button>
+      </div>
+
+      <label for="chainSlider">
+        Zincir uzunluğu
+      </label>
+
+      <input
+        id="chainSlider"
+        type="range"
+        min="5"
+        max="100"
+        value="30"
+      >
+
+      <strong>
+        <span id="chainValue">30</span> metre
+      </strong>
+
+      <button id="anchorAction">
+        DEMİR AT
+      </button>
+
+      <div id="anchorAdvice"></div>
+
+    </section>
+
+    <!-- HARİTA -->
+    <section id="mapModal" class="modal hidden">
+
+      <div class="modal-window map-window">
+
+        <div class="panel-heading">
+          <strong>DENİZ HARİTASI</strong>
+          <button id="closeMap">✕</button>
+        </div>
+
+        <div class="map-tools">
+          <span>Koy seçerek hedef belirle.</span>
+          <button id="clearTargetBtn">Hedefi temizle</button>
+        </div>
+
+        <div id="full-map"></div>
+
+        <div id="targetInfo">
+          Henüz hedef seçilmedi.
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- OYUN MODU -->
+    <section id="modeModal" class="modal">
+
+      <div class="modal-window mode-window">
+
+        <div class="mode-logo">
+          BLUE HORIZON
+        </div>
+
+        <h1>Denize açıl.</h1>
+
+        <p>
+          Rotanı seç, yatını yönet ve kaptanlık becerilerini geliştir.
+        </p>
+
+        <div class="mode-grid">
+
+          <button class="mode-card" data-mode="free">
+            <span>🌊</span>
+            <strong>Serbest Seyir</strong>
+            <small>Koyları keşfet ve özgürce seyret.</small>
+          </button>
+
+          <button class="mode-card" data-mode="guest">
+            <span>🛥️</span>
+            <strong>Misafir Transferi</strong>
+            <small>Marinadan misafir al ve koya bırak.</small>
+          </button>
+
+          <button class="mode-card" data-mode="training">
+            <span>🎓</span>
+            <strong>Manevra Eğitimi</strong>
+            <small>Yanaşma ve dar alanda manevra.</small>
+          </button>
+
+          <button class="mode-card" data-mode="practice">
+            <span>⚓</span>
+            <strong>Manevra Pratiği</strong>
+            <small>Yatını kullanmayı öğren.</small>
+          </button>
+
+          <button class="mode-card" data-mode="colreg">
+            <span>🚢</span>
+            <strong>COLREG Eğitimi</strong>
+            <small>Diğer teknelerle karşılaşma senaryoları.</small>
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ALT KONTROLLER -->
+    <footer id="bottom-controls">
+
+      <div id="joystick-area">
+
+        <div id="joystick-base">
+          <div id="joystick-knob"></div>
+        </div>
+
+        <small>DÜMEN</small>
+
+      </div>
+
+      <div id="control-hints">
+
+        <div>
+          <kbd>W</kbd>
+          <kbd>S</kbd>
+          İleri / Tornistan
+        </div>
+
+        <div>
+          <kbd>A</kbd>
+          <kbd>D</kbd>
+          Dümen
+        </div>
+
+        <div>
+          <kbd>Q</kbd>
+          <kbd>E</kbd>
+          Baş pervanesi
+        </div>
+
+      </div>
+
+      <div id="throttle-area">
+
+        <label for="throttle">GAZ KONTROLÜ</label>
+
+        <input
+          id="throttle"
+          type="range"
+          min="-100"
+          max="100"
+          value="0"
+        >
+
+        <div class="throttle-labels">
+          <span>TORNİSTAN</span>
+          <strong id="throttleValue">0%</strong>
+          <span>İLERİ</span>
+        </div>
+
+      </div>
+
+    </footer>
+
+    <!-- MOBİL UYARI -->
+    <div id="orientationNotice">
+      <div>📱</div>
+      <strong>En iyi deneyim için telefonunu yatay çevir.</strong>
+    </div>
+
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+
+</body>
+</html>
