@@ -214,14 +214,15 @@ function createWorldLabel(name: string, x: number, z: number): void {
     false
   );
   texture.hasAlpha = true;
-  const ctx = texture.getContext();
-  ctx.font = "bold 42px Arial";
-  ctx.fillStyle = "white";
-  ctx.textAlign = "center";
-  ctx.shadowColor = "#173b45";
-  ctx.shadowBlur = 8;
-  ctx.fillText(name, 256, 76);
-  texture.update();
+ texture.drawText(
+  name,
+  null,
+  82,
+  "bold 42px Arial",
+  "white",
+  "transparent",
+  true
+);
 
   const label = MeshBuilder.CreatePlane(
     `label-${name}`,
@@ -552,7 +553,7 @@ function drawMinimap(): void {
 }
 
 let map: L.Map | null = null;
-let boatMarker: L.Marker | null = null;
+let boatMarker: L.CircleMarker | null = null;
 let targetMarker: L.Marker | null = null;
 let mapReady = false;
 
